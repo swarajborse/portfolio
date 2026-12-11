@@ -1,18 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Swaraj Borse — Software Engineer specializing in backend development with Java, Spring Boot, Redis, Kafka, PostgreSQL, and distributed systems." />
-    <meta property="og:title" content="Swaraj Borse — Software Engineer" />
-    <meta property="og:description" content="Personal developer portfolio showcasing distributed systems projects, backend engineering, and technical expertise." />
+    <title>Swaraj Borse — Java Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Swaraj Borse — Java Full Stack Developer and B.Tech IT student building scalable, fault-tolerant distributed systems with Java, Spring Boot, Kafka, Redis, PostgreSQL, and Docker."
+    />
+    <meta property="og:title" content="Swaraj Borse — Java Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Swaraj Borse: distributed rate limiters, event-driven video processing pipelines, full-stack Spring Boot systems, and competitive programming."
+    />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#020617" />
-    <title>Swaraj Borse — Software Engineer</title>
+    <meta name="theme-color" content="#2d4bff" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+    <style>
+      .js .pre {
+        display: none;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("sb-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="pre">
+        <header class="pre-hero">
+          <p class="pre-kicker">Swaraj Borse · Java Full Stack Developer · Sangli, India</p>
+          <h1>SWARAJ BORSE</h1>
+          <p class="pre-lead">
+            Java Full Stack Developer and B.Tech IT student building scalable, fault-tolerant
+            distributed systems using REST APIs, PostgreSQL, Redis, Kafka, and Docker.
+          </p>
+          <p class="pre-links">
+            <a href="mailto:borseswaraj2005@gmail.com">borseswaraj2005@gmail.com</a> ·
+            <a href="https://github.com/swarajborse">GitHub</a> ·
+            <a href="https://linkedin.com/in/swaraj-borse">LinkedIn</a> ·
+            <a href="https://leetcode.com/u/swaraj_43/">LeetCode</a> ·
+            <a href="/resume.pdf">Resume (PDF)</a>
+          </p>
+        </header>
+        <main class="pre-main">
+          <section>
+            <h2>Experience</h2>
+            <article>
+              <h3>Genesii Web Solutions — Software Developer Intern (June 2026 – July 2026)</h3>
+              <p>
+                Architected 15+ RESTful APIs (Java 17, Spring Boot 3.2, Spring Data JPA), Spring
+                Security JWT RBAC across Citizen, Admin, and Field Worker roles, and an automated
+                SLA tracking engine reducing manual overhead by ~40%.
+              </p>
+            </article>
+          </section>
+          <section>
+            <h2>Selected Projects</h2>
+            <article>
+              <h3>ThrottleX – Distributed API Rate Limiter</h3>
+              <p>
+                Distributed Token Bucket rate limiter executing atomically in Redis Lua scripts with
+                hybrid PostgreSQL + Redis Hash persistence (+93% throughput, -52% avg latency,
+                260 ms P95 under 1,000+ concurrent requests).
+              </p>
+            </article>
+            <article>
+              <h3>VidFlow – Video Processing Queue</h3>
+              <p>
+                Event-driven video transcoding pipeline with Java 21, Spring Boot 3.5, Kafka 4.0
+                (3 partitions, DLQ), FFmpeg workers, MinIO, PostgreSQL 17, Prometheus, and Grafana
+                (-61% batch time from 146s to 56s).
+              </p>
+            </article>
+          </section>
+          <section>
+            <h2>Education &amp; Achievements</h2>
+            <p>
+              Bachelor of Technology (B.Tech) in Information Technology — Walchand College of
+              Engineering, Sangli (2024 – 2028 · CGPA: 8.65).
+            </p>
+            <p>
+              500+ competitive programming problems solved · LeetCode 300+ (1500+ peak) · CodeChef
+              1400+ (2 Star) · TechSprint Hackathon Finalist · Hacktoberfest 2025 Super Contributor
+              (8 merged PRs).
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

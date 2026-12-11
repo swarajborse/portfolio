@@ -1,36 +1,75 @@
-const skills = {
-  Languages: ["Java", "SQL", "JavaScript"],
-  Backend: [
-    "Spring Boot",
-    "Spring Data JPA",
-    "REST APIs",
-    "Apache Kafka",
-    "JWT",
-    "OAuth 2.0",
-  ],
-  Frontend: ["React.js", "HTML", "CSS"],
-  Databases: ["PostgreSQL", "MySQL", "Redis"],
-  Cloud: ["AWS S3", "Render"],
-  Testing: ["JUnit 5", "Mockito", "Testcontainers"],
-  Tools: [
-    "Docker",
-    "Docker Compose",
-    "FFmpeg",
-    "FFprobe",
-    "Git",
-    "GitHub",
-    "Postman",
-    "VS Code",
-    "IntelliJ IDEA",
-    "Maven",
-  ],
-  "Core CS": [
-    "Data Structures & Algorithms",
-    "Object-Oriented Programming",
-    "Operating Systems",
-    "Computer Networks",
-    "DBMS",
-  ],
-};
+const skills = [
+  {
+    category: "Languages",
+    items: ["Python", "Java", "SQL"],
+  },
+  {
+    category: "Backend",
+    items: [
+      "Spring Boot",
+      "Spring Data JPA",
+      "REST APIs",
+      "JWT",
+      "OAuth 2.0",
+      "Kafka",
+      "Redis",
+      "Multithreading",
+    ],
+  },
+  {
+    category: "Frontend",
+    items: ["HTML5", "CSS3", "React"],
+  },
+  {
+    category: "Databases",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "MongoDB",
+      "Database Normalization",
+      "Indexing",
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: [
+      "Docker",
+      "Docker Compose",
+      "AWS (S3, Lambda, EC2, IAM)",
+      "Prometheus",
+      "Grafana",
+      "Micrometer",
+    ],
+  },
+  {
+    category: "Tools",
+    items: ["Git", "GitHub", "Maven", "IntelliJ IDEA", "Postman", "FFmpeg"],
+  },
+  {
+    category: "Coursework",
+    items: [
+      "Data Structures & Algorithms",
+      "OOP",
+      "Operating Systems",
+      "DBMS",
+      "Computer Networks",
+    ],
+  },
+  {
+    category: "System Design",
+    items: [
+      "CAP Theorem",
+      "Consistent Hashing",
+      "Microservices",
+      "Event Sourcing",
+      "CQRS",
+      "Bloom Filters",
+      "Gossip Protocol",
+      "Load Balancing",
+      "Design Patterns",
+    ],
+  },
+];
 
 export default skills;

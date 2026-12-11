@@ -1,134 +1,265 @@
-import { motion } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
-import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "./Icons";
-import personal from "../data/personal";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
+import { Download, Mail, Phone, FileText, ArrowRight } from "lucide-react";
+import { BrandMark, GithubIcon, LinkedinIcon, LeetcodeIcon } from "./Icons";
 
-export default function Hero() {
+export default function Hero({ personal }) {
+  const heroRef = useRef(null);
+  const [popOpen, setPopOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const heroRadius = useTransform(scrollYProgress, [0, 1], [0, 32]);
+
+  const socialItems = [
+    {
+      label: "GitHub",
+      handle: "swarajborse",
+      href: personal.github,
+      icon: GithubIcon,
+      color: "#c6ff2e",
+      external: true,
+    },
+    {
+      label: "LinkedIn",
+      handle: "swaraj-borse",
+      href: personal.linkedin,
+      icon: LinkedinIcon,
+      color: "#2bb8ff",
+      external: true,
+    },
+    {
+      label: "LeetCode",
+      handle: "swaraj_43",
+      href: personal.leetcode,
+      icon: LeetcodeIcon,
+      color: "#ff5a1f",
+      external: true,
+    },
+    {
+      label: "Email",
+      handle: personal.email,
+      href: `mailto:${personal.email}`,
+      icon: Mail,
+      color: "#ffc400",
+      external: false,
+    },
+    {
+      label: "Resume",
+      handle: "one page PDF",
+      href: personal.resumeUrl,
+      icon: FileText,
+      color: "#7c5cff",
+      external: true,
+    },
+  ];
+
+  const firstChars = personal.firstName.toUpperCase().split("");
+  const lastChars = personal.lastName.toUpperCase().split("");
+
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center px-6 pt-16">
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-blue-400 font-mono text-sm mb-4"
-        >
-          Hi, my name is
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight"
-        >
-          {personal.name}
-        </motion.h1>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-400 mb-6"
-        >
-          {personal.headline}
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-slate-400 text-lg max-w-xl mx-auto mb-10 leading-relaxed"
-        >
-          {personal.tagline}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10"
-        >
-          <a
-            href="#projects"
-            className="px-6 py-3 bg-blue-500 hover:bg-blue-400 text-slate-950 font-medium rounded-lg transition-colors duration-200"
+    <motion.section
+      id="hero"
+      ref={heroRef}
+      style={
+        shouldReduceMotion
+          ? undefined
+          : {
+              scale: heroScale,
+              borderBottomLeftRadius: heroRadius,
+              borderBottomRightRadius: heroRadius,
+            }
+      }
+      className="h-hero origin-bottom"
+    >
+      {/* Top-Left Identity & Interactive Availability Popover */}
+      <div className="font-mono-tech h-meta">
+        <BrandMark size={40} className="shrink-0" />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-medium">
+            {personal.name} &middot; {personal.headline}
+          </span>
+          <span
+            className={`h-pop ${popOpen ? "is-open" : ""}`}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setPopOpen(false);
+            }}
           >
-            View Projects
+            <button
+              type="button"
+              className="h-pop-btn"
+              aria-expanded={popOpen}
+              aria-controls="hero-contact-card"
+              onClick={() => setPopOpen((prev) => !prev)}
+            >
+              <i className="h-dot" aria-hidden="true" />
+              {personal.availability}
+            </button>
+
+            <div
+              id="hero-contact-card"
+              role="region"
+              aria-label="Quick contact channels"
+              className="h-card"
+            >
+              <p className="font-display text-2xl leading-none text-[#0d0d12]">
+                Let&apos;s talk
+              </p>
+              <p className="mt-1 mb-3 text-xs text-[#5b5d66]">
+                {personal.availabilityDetail}
+              </p>
+              <div className="flex flex-col">
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="flex items-center gap-2 border-t border-[#0d0d12]/12 py-2 text-xs text-[#0d0d12] hover:text-[#2d4bff] transition-colors"
+                >
+                  <Mail size={14} className="shrink-0" />
+                  <span className="font-semibold">Email</span>
+                  <span className="ml-auto font-mono-tech text-[11px] text-[#5b5d66] truncate">
+                    {personal.email}
+                  </span>
+                </a>
+                <a
+                  href={personal.phoneHref}
+                  className="flex items-center gap-2 border-t border-[#0d0d12]/12 py-2 text-xs text-[#0d0d12] hover:text-[#2d4bff] transition-colors"
+                >
+                  <Phone size={14} className="shrink-0" />
+                  <span className="font-semibold">Phone</span>
+                  <span className="ml-auto font-mono-tech text-[11px] text-[#5b5d66]">
+                    {personal.phone}
+                  </span>
+                </a>
+                {socialItems.slice(0, 3).map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 border-t border-[#0d0d12]/12 py-2 text-xs text-[#0d0d12] hover:text-[#2d4bff] transition-colors"
+                    >
+                      <Icon size={14} className="shrink-0" />
+                      <span className="font-semibold">{item.label}</span>
+                      <span className="ml-auto font-mono-tech text-[11px] text-[#5b5d66]">
+                        {item.handle}
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom-Left Giant Stacked Display Name */}
+      <h1 className="h-stack" aria-label={personal.name}>
+        <span className="h-line" aria-hidden="true">
+          {firstChars.map((char, idx) => (
+            <motion.span
+              key={`f-${idx}`}
+              initial={shouldReduceMotion ? false : { y: "110%" }}
+              animate={{ y: "0%" }}
+              transition={{
+                duration: 0.75,
+                delay: idx * 0.035,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {char}
+            </motion.span>
+          ))}
+        </span>
+        <span className="h-line" aria-hidden="true">
+          {lastChars.map((char, idx) => (
+            <motion.span
+              key={`l-${idx}`}
+              initial={shouldReduceMotion ? false : { y: "110%" }}
+              animate={{ y: "0%" }}
+              transition={{
+                duration: 0.75,
+                delay: 0.14 + idx * 0.035,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {char}
+            </motion.span>
+          ))}
+        </span>
+      </h1>
+
+      {/* Top-Right Editorial Facts Sheet */}
+      <dl className="h-facts">
+        <div>
+          <dt className="font-mono-tech text-xs uppercase">Now</dt>
+          <dd className="text-sm sm:text-[0.95rem]">{personal.currentRole}</dd>
+        </div>
+        <div>
+          <dt className="font-mono-tech text-xs uppercase">Education</dt>
+          <dd className="text-sm sm:text-[0.95rem]">
+            {personal.education.shortDegree} &middot; WCE Sangli ({personal.education.cgpa}{" "}
+            CGPA)
+          </dd>
+        </div>
+        <div>
+          <dt className="font-mono-tech text-xs uppercase">Links</dt>
+          <dd className="h-icons">
+            {socialItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  aria-label={item.label}
+                  data-tip={item.label}
+                  style={{ "--c": item.color }}
+                >
+                  <Icon size={20} />
+                </a>
+              );
+            })}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-mono-tech text-xs uppercase">Based in</dt>
+          <dd className="text-sm sm:text-[0.95rem]">{personal.location}</dd>
+        </div>
+      </dl>
+
+      {/* Bottom-Right Statement + Primary CTAs */}
+      <div className="h-side">
+        <p className="h-line-copy">
+          {personal.heroStatement}{" "}
+          <em>{personal.heroEmphasis}</em>
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a href="#projects" className="btn-pill btn-pill--solid-light">
+            <span>View Projects</span>
+            <ArrowRight size={17} />
           </a>
           <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 font-medium rounded-lg transition-all duration-200"
-          >
-            GitHub
-          </a>
-          <a
-            href="/resume.pdf"
+            href={personal.resumeUrl}
             download
-            className="px-6 py-3 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 font-medium rounded-lg transition-all duration-200 inline-flex items-center gap-2"
+            className="btn-pill border-white/85 text-white hover:bg-white hover:text-[#0d0d12]"
           >
             <Download size={16} />
-            Resume
+            <span>Download Resume</span>
           </a>
-          <a
-            href="#contact"
-            className="px-6 py-3 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 font-medium rounded-lg transition-all duration-200"
-          >
-            Contact Me
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex items-center justify-center gap-5"
-        >
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="text-slate-500 hover:text-white transition-colors duration-200"
-          >
-            <GithubIcon size={22} />
-          </a>
-          <a
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            className="text-slate-500 hover:text-white transition-colors duration-200"
-          >
-            <LinkedinIcon size={22} />
-          </a>
-          <a
-            href={personal.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LeetCode profile"
-            className="text-slate-500 hover:text-white transition-colors duration-200"
-          >
-            <LeetcodeIcon size={22} />
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <a
-            href="#about"
-            aria-label="Scroll to about section"
-            className="text-slate-600 hover:text-slate-400 transition-colors"
-          >
-            <ArrowDown size={20} className="animate-bounce" />
-          </a>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

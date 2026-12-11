@@ -1,55 +1,44 @@
-import { MailIcon, GithubIcon, LinkedinIcon, LeetcodeIcon } from "./Icons";
-import personal from "../data/personal";
+import { ArrowUp } from "lucide-react";
 
-export default function Footer() {
+const hoverColors = [
+  "#2d4bff",
+  "#c6ff2e",
+  "#ff5a1f",
+  "#2bb8ff",
+  "#ffc400",
+  "#7c5cff",
+];
+
+export default function Footer({ personal }) {
+  const letters = personal.name.toUpperCase().split("");
+
   return (
-    <footer className="py-8 px-6">
-      <div
-        aria-hidden
-        className="mx-auto mb-8 h-[2px] max-w-4xl bg-slate-600"
-      />
-      <div className="max-w-4xl mx-auto flex flex-col items-center gap-4">
-        <p className="text-slate-500 text-xs uppercase tracking-widest">Quick Links</p>
-        <div className="flex items-center gap-4">
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-slate-600 hover:text-white transition-colors"
-          >
-            <GithubIcon size={16} />
-          </a>
-          <a
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-slate-600 hover:text-white transition-colors"
-          >
-            <LinkedinIcon size={16} />
-          </a>
-          <a
-            href={personal.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LeetCode"
-            className="text-slate-600 hover:text-white transition-colors"
-          >
-            <LeetcodeIcon size={16} />
-          </a>
-          <a
-            href={`mailto:${personal.email}`}
-            aria-label="Email"
-            className="text-slate-600 hover:text-white transition-colors"
-          >
-            <MailIcon size={16} />
-          </a>
-        </div>
-        <p className="text-slate-600 text-xs">
-          &copy; {new Date().getFullYear()} {personal.name}. All rights reserved.
+    <footer className="bg-[#0d0d12] text-white px-[var(--pad)] pt-4 pb-0 overflow-hidden">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+        <p className="font-mono-tech text-xs text-white/60">
+          &copy; {new Date().getFullYear()} {personal.name} &middot; Built with React, Tailwind &amp; Framer Motion
         </p>
+
+        <a
+          href="#hero"
+          className="font-mono-tech text-xs uppercase text-white/75 hover:text-[#c6ff2e] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>Back to top</span>
+          <ArrowUp size={14} />
+        </a>
       </div>
+
+      {/* Signature Outlined Wordmark with Per-Letter Color Hover */}
+      <p className="foot-mark max-w-7xl mx-auto" aria-hidden="true">
+        {letters.map((char, idx) => (
+          <span
+            key={idx}
+            style={{ "--c": hoverColors[idx % hoverColors.length] }}
+          >
+            {char === " " ? "\u00A0" : char}
+          </span>
+        ))}
+      </p>
     </footer>
   );
 }

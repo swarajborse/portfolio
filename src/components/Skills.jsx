@@ -1,55 +1,50 @@
-import { motion } from "framer-motion";
-import skills from "../data/skills";
+import { motion, useReducedMotion } from "framer-motion";
 
-const categoryColors = {
-  Languages: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-  Backend: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-  Frontend: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-  Databases: "bg-orange-500/10 text-orange-400 border-orange-500/20",
-  Cloud: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-  Testing: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
-  Tools: "bg-pink-500/10 text-pink-400 border-pink-500/20",
-  "Core CS": "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
-};
+export default function Skills({ skills }) {
+  const shouldReduceMotion = useReducedMotion();
 
-export default function Skills() {
   return (
-    <section id="skills" className="py-20 px-6">
-      <div className="max-w-4xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-2xl font-bold text-white mb-6"
-        >
-          Skills
-        </motion.h2>
+    <section
+      id="skills"
+      className="py-[var(--sec)] px-[var(--pad)] border-t border-[var(--line)]"
+    >
+      <div className="max-w-7xl mx-auto">
+        <header className="sec-head">
+          <h2>Technical Skills</h2>
+          <p className="text-sm sm:text-base text-[var(--muted)]">
+            Core languages, backend frameworks, databases, cloud observability, and system design.
+          </p>
+        </header>
 
-        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          {Object.entries(skills).map(([category, items], catIdx) => (
+        <div className="border-t-2 border-[var(--line-strong)]">
+          {skills.map((group, idx) => (
             <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 20 }}
+              key={group.category}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: catIdx * 0.1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
+              className="grid md:grid-cols-[15rem_1fr] gap-4 md:gap-8 py-6 border-b border-[var(--line)] items-baseline"
             >
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">
-                {category}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {items.map((skill) => (
-                  <span
+              <div className="flex items-baseline justify-between md:justify-start gap-3">
+                <h3 className="font-display text-2xl sm:text-3xl uppercase">
+                  {group.category}
+                </h3>
+                <span className="font-mono-tech text-xs text-[var(--muted)]">
+                  ({String(group.items.length).padStart(2, "0")})
+                </span>
+              </div>
+
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <li
                     key={skill}
-                    className={`px-2.5 py-1 text-[13px] font-medium rounded-md border ${
-                      categoryColors[category]
-                    }`}
+                    className="font-mono-tech text-xs sm:text-[0.8rem] px-3.5 py-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:border-[#2d4bff] hover:bg-[#2d4bff] hover:text-white transition-colors duration-200"
                   >
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </motion.div>
           ))}
         </div>

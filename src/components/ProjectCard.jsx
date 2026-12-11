@@ -1,162 +1,111 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "./Icons";
+import PipelineDiagram from "./PipelineDiagram";
 
-export default function ProjectCard({ project }) {
-  const [expanded, setExpanded] = useState(false);
+export default function ProjectCard({ project, index, onSelect, spanClass }) {
+  const shouldReduceMotion = useReducedMotion();
+  const isBig = Boolean(project.featured);
+  const gridSpan = spanClass || (isBig ? "md:col-span-3" : "md:col-span-2");
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4 }}
-      className={`group rounded-xl border bg-slate-900/50 transition-all duration-300 ${
-        project.featured
-          ? "border-blue-500/30 hover:border-blue-400/50"
-          : "border-slate-800 hover:border-slate-700"
-      }`}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
+      style={{ "--field": project.color }}
+      className={`poster-card ${gridSpan} ${isBig ? "is-big min-h-[29rem]" : "min-h-[19rem]"}`}
     >
-      <div className="p-6">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-3">
-            <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors">
-              {project.title}
-            </h3>
-            {project.featured && (
-              <span className="px-2 py-0.5 text-[11px] font-mono font-medium rounded bg-blue-500/15 text-blue-400 border border-blue-500/20">
-                Featured
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-3">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} GitHub repository`}
-                className="text-slate-500 hover:text-white transition-colors"
-              >
-                <GithubIcon size={18} />
-              </a>
-            )}
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} live demo`}
-                className="text-slate-500 hover:text-white transition-colors"
-              >
-                <ExternalLink size={18} />
-              </a>
-            )}
-          </div>
-        </div>
+      {/* Top Meta & Links */}
+      <div className="flex items-start justify-between gap-3">
+        <span className="font-mono-tech text-xs font-medium uppercase opacity-80">
+          {String(index + 1).padStart(2, "0")} &middot; {project.domain}
+        </span>
 
-        <p className="text-slate-400 text-sm leading-relaxed mb-4">
-          {project.description}
+        <div className="flex items-center gap-2 shrink-0">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} GitHub repository`}
+              className="w-8 h-8 rounded-full border border-[#0d0d12]/30 grid place-items-center text-[#0d0d12] hover:bg-[#0d0d12] hover:text-white transition-colors"
+            >
+              <GithubIcon size={15} />
+            </a>
+          )}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} live deployment`}
+              className="w-8 h-8 rounded-full border border-[#0d0d12]/30 grid place-items-center text-[#0d0d12] hover:bg-[#0d0d12] hover:text-white transition-colors"
+            >
+              <ExternalLink size={15} />
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Main Clickable Area */}
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        className="mt-4 flex flex-1 flex-col text-left cursor-pointer group focus-visible:outline-none"
+      >
+        <h3 className="group-hover:underline decoration-2 underline-offset-4">
+          {project.title}
+        </h3>
+
+        <p className="mt-2.5 text-[0.94rem] leading-relaxed text-[#0d0d12]/85 max-w-[54ch] line-clamp-3">
+          {project.shortDescription}
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="px-2 py-1 text-xs font-mono text-blue-400 bg-blue-500/10 rounded"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-800 text-slate-400 border border-slate-700"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {project.highlights && project.highlights.length > 0 && (
-          <div>
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-400 transition-colors"
-            >
-              {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-              {expanded ? "Hide details" : "View key highlights"}
-            </button>
-
-            <AnimatePresence>
-              {expanded && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="overflow-hidden"
-                >
-                  <ul className="mt-3 space-y-1.5">
-                    {project.highlights.map((highlight, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2 text-sm text-slate-400"
-                      >
-                        <span className="text-blue-400 mt-1 shrink-0">&#9656;</span>
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {project.caseStudy && (
-                    <div className="mt-4 pt-4 border-t border-slate-800 space-y-3">
-                      <h4 className="text-sm font-semibold text-white">
-                        Case Study
-                      </h4>
-                      <div className="space-y-2 text-sm">
-                        <div>
-                          <span className="text-blue-400 font-medium">Problem: </span>
-                          <span className="text-slate-400">{project.caseStudy.problem}</span>
-                        </div>
-                        <div>
-                          <span className="text-blue-400 font-medium">Architecture: </span>
-                          <span className="text-slate-400">{project.caseStudy.architecture}</span>
-                        </div>
-                        <div>
-                          <span className="text-blue-400 font-medium">Implementation: </span>
-                          <span className="text-slate-400">{project.caseStudy.implementation}</span>
-                        </div>
-                        <div>
-                          <span className="text-blue-400 font-medium">Performance: </span>
-                          <span className="text-slate-400">{project.caseStudy.performance}</span>
-                        </div>
-                        {project.caseStudy.challenges && (
-                          <div>
-                            <span className="text-blue-400 font-medium">Challenges:</span>
-                            <ul className="mt-1 space-y-1 ml-1">
-                              {project.caseStudy.challenges.map((c, i) => (
-                                <li key={i} className="text-slate-400 flex items-start gap-2">
-                                  <span className="text-blue-400 mt-1 shrink-0">-</span>
-                                  {c}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
+        {isBig && project.diagram && (
+          <div className="my-5 flex-1 flex items-center pointer-events-none">
+            <PipelineDiagram
+              id={`card-${project.slug}`}
+              diagram={project.diagram}
+              showCaption={false}
+            />
           </div>
         )}
-      </div>
+
+        {!isBig && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {project.techStack.slice(0, 5).map((tech) => (
+              <span
+                key={tech}
+                className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full border border-[#0d0d12]/30 bg-white/30"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-auto pt-5 flex flex-wrap items-end justify-between gap-4 border-t border-[#0d0d12]/15">
+          {project.facts && project.facts.length > 0 && (
+            <dl className="flex flex-wrap gap-x-6 gap-y-2 m-0">
+              {project.facts.slice(0, isBig ? 3 : 2).map((fact) => (
+                <div key={fact.label} className="flex flex-col-reverse">
+                  <dt className="text-[11px] font-medium text-[#0d0d12]/75">
+                    {fact.label}
+                  </dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <span className="font-mono-tech text-xs font-semibold uppercase inline-flex items-center gap-1 ml-auto group-hover:translate-x-1 transition-transform">
+            Case study
+            <ArrowUpRight size={14} />
+          </span>
+        </div>
+      </button>
     </motion.article>
   );
 }

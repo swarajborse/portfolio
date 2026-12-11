@@ -1,67 +1,113 @@
-import { motion } from "framer-motion";
-import { TrophyIcon, CodeIcon } from "./Icons";
-import achievements from "../data/achievements";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Trophy, GitPullRequest } from "lucide-react";
 
-const iconMap = {
-  hacktoberfest: CodeIcon,
-  hackathon: TrophyIcon,
-  opensource: CodeIcon,
-};
+export default function Achievements({ achievements }) {
+  const shouldReduceMotion = useReducedMotion();
 
-const colorClasses = {
-  emerald: { icon: "text-emerald-400", badge: "bg-emerald-500/10 border-emerald-500/20" },
-  purple: { icon: "text-purple-400", badge: "bg-purple-500/10 border-purple-500/20" },
-  blue: { icon: "text-blue-400", badge: "bg-blue-500/10 border-blue-500/20" },
-};
-
-export default function Achievements() {
   return (
-    <section id="achievements" className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-2xl font-bold text-white mb-8"
-        >
-          Achievements
-        </motion.h2>
+    <section
+      id="achievements"
+      className="py-[var(--sec)] px-[var(--pad)] border-t border-[var(--line)]"
+    >
+      <div className="max-w-7xl mx-auto">
+        <header className="sec-head">
+          <h2>Achievements &amp; Profiles</h2>
+          <p className="text-sm sm:text-base text-[var(--muted)]">
+            Competitive programming milestones, hackathons, and open-source contributions.
+          </p>
+        </header>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {achievements.map((item, idx) => {
-            const Icon = iconMap[item.icon] || TrophyIcon;
-            const colors = colorClasses[item.color] || colorClasses.blue;
+        {/* Competitive Programming Metric Cards */}
+        <div className="grid sm:grid-cols-3 gap-4 mb-12">
+          {achievements.codingProfiles.map((profile, idx) => {
+            const CardTag = profile.url ? motion.a : motion.div;
+            const linkProps = profile.url
+              ? {
+                  href: profile.url,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                }
+              : {};
+
             return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
+              <CardTag
+                key={profile.id}
+                {...linkProps}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 hover:border-slate-700 transition-all duration-300"
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                style={{ "--accent": profile.accent }}
+                className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors hover:border-[var(--accent)]"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`p-2 rounded-lg border ${colors.badge} ${colors.icon}`}>
-                    <Icon size={18} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className={`text-xs font-medium ${colors.icon}`}>
-                      {item.subtitle}
-                    </p>
-                  </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-tech text-xs uppercase text-[var(--muted)]">
+                    {profile.platform}
+                  </span>
+                  {profile.url && (
+                    <ArrowUpRight
+                      size={16}
+                      className="text-[var(--muted)] group-hover:text-[var(--fg)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    />
+                  )}
                 </div>
 
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {item.description}
+                <div className="my-5">
+                  <p
+                    className="font-display text-5xl sm:text-6xl leading-none"
+                    style={{ color: profile.accent }}
+                  >
+                    {profile.headline}
+                  </p>
+                  <p className="mt-2 font-semibold text-base">
+                    {profile.headlineLabel}
+                  </p>
+                </div>
+
+                <p className="font-mono-tech text-xs text-[var(--muted)] border-t border-[var(--line)] pt-3">
+                  {profile.subMetric}
                 </p>
-              </motion.div>
+              </CardTag>
             );
           })}
         </div>
+
+        {/* Recognitions & Open Source Editorial List (.ab-oss style) */}
+        <ul className="border-t-2 border-[var(--line-strong)] divide-y divide-[var(--line)]">
+          {achievements.recognitions.map((item, idx) => {
+            const Icon = idx === 0 ? GitPullRequest : Trophy;
+            return (
+              <motion.li
+                key={item.id}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                className="py-6 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] gap-3 md:gap-8 items-baseline"
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className="w-8 h-8 rounded-lg grid place-items-center shrink-0 text-[#0d0d12]"
+                    style={{ backgroundColor: item.accent }}
+                  >
+                    <Icon size={16} />
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-3xl uppercase leading-none">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                  {item.description}
+                </p>
+
+                <span className="font-mono-tech text-xs px-3 py-1 rounded-full border border-[var(--line)] w-fit">
+                  {item.tag}
+                </span>
+              </motion.li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
